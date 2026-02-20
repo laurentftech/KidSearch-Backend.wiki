@@ -1,112 +1,112 @@
-# Référence des variables d'environnement
+# Environment Variables Reference
 
-Toutes les variables sont définies dans `.env`. Les valeurs entre crochets sont les défauts Docker.
+All variables are set in `.env`. Values in brackets are the Docker defaults.
 
-## Obligatoires
+## Required
 
 | Variable | Description |
 |---|---|
-| `JWT_SECRET_KEY` | Clé de signature JWT — générer avec `python3 -c "import secrets; print(secrets.token_hex(32))"` |
-| `TYPESENSE_API_KEY` | Clé d'accès Typesense (partagée entre les services) |
+| `JWT_SECRET_KEY` | JWT signing key — generate with `python3 -c "import secrets; print(secrets.token_hex(32))"` |
+| `TYPESENSE_API_KEY` | Typesense access key (shared across services) |
 
-## Authentification
+## Authentication
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `AUTH_DISABLED` | `false` | Désactiver toute auth (dev uniquement) |
-| `AUTH_PROVIDERS` | _(auto)_ | Forcer une méthode : `simple`, `oidc`, `proxy`, `google`, `github` |
-| `DASHBOARD_PASSWORD` | — | Mot de passe simple |
-| `ALLOWED_EMAILS` | — | Restriction par email (séparés par virgule) |
-| `AUTH_PROXY_ENABLED` | `false` | Activer l'auth proxy |
-| `AUTH_PROXY_LOGOUT_URL` | `/` | URL de logout du proxy |
-| `AUTH_PROXY_EMAIL_HEADER` | `X-Token-User-Email` | Header injecté par le proxy |
-| `AUTH_PROXY_NAME_HEADER` | `X-Token-User-Name` | Header injecté par le proxy |
-| `OIDC_ISSUER` | — | URL du fournisseur OIDC |
-| `OIDC_CLIENT_ID` | — | Client ID OIDC |
-| `OIDC_CLIENT_SECRET` | — | Client Secret OIDC |
-| `OIDC_REDIRECT_URI` | `http://localhost:8501/` | URI de redirection OIDC |
-| `OIDC_SCOPES` | `openid profile email` | Scopes demandés |
-| `GOOGLE_OAUTH_CLIENT_ID` | — | OAuth Google |
-| `GOOGLE_OAUTH_CLIENT_SECRET` | — | OAuth Google |
-| `GITHUB_OAUTH_CLIENT_ID` | — | OAuth GitHub |
-| `GITHUB_OAUTH_CLIENT_SECRET` | — | OAuth GitHub |
+| `AUTH_DISABLED` | `false` | Disable all auth (dev only) |
+| `AUTH_PROVIDERS` | _(auto)_ | Force a method: `simple`, `oidc`, `proxy`, `google`, `github` |
+| `DASHBOARD_PASSWORD` | — | Simple password |
+| `ALLOWED_EMAILS` | — | Restrict access by email (comma-separated) |
+| `AUTH_PROXY_ENABLED` | `false` | Enable proxy authentication |
+| `AUTH_PROXY_LOGOUT_URL` | `/` | Proxy logout URL |
+| `AUTH_PROXY_EMAIL_HEADER` | `X-Token-User-Email` | Header injected by the proxy |
+| `AUTH_PROXY_NAME_HEADER` | `X-Token-User-Name` | Header injected by the proxy |
+| `OIDC_ISSUER` | — | OIDC provider URL |
+| `OIDC_CLIENT_ID` | — | OIDC client ID |
+| `OIDC_CLIENT_SECRET` | — | OIDC client secret |
+| `OIDC_REDIRECT_URI` | `http://localhost:8501/` | OIDC redirect URI |
+| `OIDC_SCOPES` | `openid profile email` | Requested scopes |
+| `GOOGLE_OAUTH_CLIENT_ID` | — | Google OAuth |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | — | Google OAuth |
+| `GITHUB_OAUTH_CLIENT_ID` | — | GitHub OAuth |
+| `GITHUB_OAUTH_CLIENT_SECRET` | — | GitHub OAuth |
 
 ## JWT
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `JWT_ALGORITHM` | `HS256` | Algorithme de signature |
-| `JWT_EXPIRATION_MINUTES` | `1440` | Durée de vie des tokens (24h) |
+| `JWT_ALGORITHM` | `HS256` | Signing algorithm |
+| `JWT_EXPIRATION_MINUTES` | `1440` | Token lifetime (24h) |
 
 ## API
 
-| Variable | Défaut Docker | Description |
+| Variable | Docker default | Description |
 |---|---|---|
-| `API_URL` | `http://kidsearch-all:8080/api` | URL interne utilisée par le Dashboard |
-| `API_ENABLED` | `true` | Activer le backend API |
-| `API_WORKERS` | `2` | Nombre de workers Uvicorn |
+| `API_URL` | `http://kidsearch-all:8080/api` | Internal URL used by the Dashboard |
+| `API_ENABLED` | `true` | Enable the API backend |
+| `API_WORKERS` | `2` | Number of Uvicorn workers |
 
 ## Typesense
 
-| Variable | Défaut Docker | Description |
+| Variable | Docker default | Description |
 |---|---|---|
-| `TYPESENSE_URL` | `http://typesense:8108` | URL du service Typesense |
-| `INDEX_NAME` | `kidsearch` | Nom de l'index |
+| `TYPESENSE_URL` | `http://typesense:8108` | Typesense service URL |
+| `INDEX_NAME` | `kidsearch` | Index name |
 
 ## Embeddings
 
-| Variable | Défaut Docker | Description |
+| Variable | Docker default | Description |
 |---|---|---|
-| `EMBEDDING_PROVIDER` | `huggingface` | Provider : `huggingface` ou `gemini` |
-| `HUGGINGFACE_API_URL` | `http://embeddings_small:80/embed` | ⚠️ Ne pas modifier en Docker |
-| `HUGGINGFACE_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Modèle utilisé |
-| `EMBEDDING_BATCH_DELAY` | `2` | Délai entre les batches (secondes) |
-| `GEMINI_API_KEY` | — | Clé API Google Gemini (provider alternatif) |
-| `GEMINI_EMBEDDING_BATCH_SIZE` | `20` | Taille des batches Gemini |
+| `EMBEDDING_PROVIDER` | `huggingface` | Provider: `huggingface` or `gemini` |
+| `HUGGINGFACE_API_URL` | `http://embeddings_small:80/embed` | ⚠️ Do not change in Docker |
+| `HUGGINGFACE_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Model used |
+| `EMBEDDING_BATCH_DELAY` | `2` | Delay between batches (seconds) |
+| `GEMINI_API_KEY` | — | Google Gemini API key (alternative provider) |
+| `GEMINI_EMBEDDING_BATCH_SIZE` | `20` | Gemini batch size |
 
 ## Reranking
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `RERANKING_ENABLED` | `true` | Activer le reranking sémantique |
-| `RERANKER_API_URL` | `http://embeddings_small:80/embed` | ⚠️ Ne pas modifier en Docker |
-| `RERANKER_MODEL` | _(même que HF)_ | Modèle de reranking |
-| `RERANKER_BATCH_SIZE` | `3` | Taille des batches |
-| `RERANKER_MAX_CHARS` | `200` | Longueur max des extraits |
-| `RERANKER_CACHE_SIZE` | `4096` | Taille du cache LRU |
-| `RERANKER_TIMEOUT` | `12` | Timeout en secondes |
+| `RERANKING_ENABLED` | `true` | Enable semantic reranking |
+| `RERANKER_API_URL` | `http://embeddings_small:80/embed` | ⚠️ Do not change in Docker |
+| `RERANKER_MODEL` | _(same as HF)_ | Reranking model |
+| `RERANKER_BATCH_SIZE` | `3` | Batch size |
+| `RERANKER_MAX_CHARS` | `200` | Max length of text excerpts |
+| `RERANKER_CACHE_SIZE` | `4096` | LRU cache size |
+| `RERANKER_TIMEOUT` | `12` | Timeout in seconds |
 
-## Recherche
+## Search
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `MEILISEARCH_WEIGHT` | `0.7` | Poids des résultats locaux |
-| `CSE_WEIGHT` | `0.3` | Poids des résultats Google CSE |
-| `GOOGLE_CSE_API_KEY` | — | Clé API Google Custom Search |
-| `GOOGLE_CSE_ID` | — | ID du moteur de recherche Google |
+| `MEILISEARCH_WEIGHT` | `0.7` | Weight of local results |
+| `CSE_WEIGHT` | `0.3` | Weight of Google CSE results |
+| `GOOGLE_CSE_API_KEY` | — | Google Custom Search API key |
+| `GOOGLE_CSE_ID` | — | Google Custom Search Engine ID |
 
-## Wiki intégré
+## Integrated Wiki
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `WIKI_API_URL` | `https://fr.vikidia.org/w/api.php` | URL de l'API MediaWiki principale |
-| `WIKI_SITE_URL` | `https://fr.vikidia.org/wiki/` | URL de base des articles |
-| `WIKI_SITE_NAME` | `Vikidia` | Nom affiché |
-| `WIKI_2_API_URL` | `https://en.vikidia.org/w/api.php` | Wiki secondaire |
+| `WIKI_API_URL` | `https://fr.vikidia.org/w/api.php` | Primary MediaWiki API URL |
+| `WIKI_SITE_URL` | `https://fr.vikidia.org/wiki/` | Article base URL |
+| `WIKI_SITE_NAME` | `Vikidia` | Display name |
+| `WIKI_2_API_URL` | `https://en.vikidia.org/w/api.php` | Secondary wiki |
 | `WIKI_2_SITE_URL` | `https://en.vikidia.org/wiki/` | |
 | `WIKI_2_SITE_NAME` | `Vikidia EN` | |
 
-## URLs de production
+## Production URLs
 
 | Variable | Description |
 |---|---|
-| `FRONTEND_URL` | URL publique du frontend (pour les headers CORS) |
-| `DISPLAY_HOST` | Hôte affiché dans l'interface |
-| `DASHBOARD_DISPLAY_HOST` | Hôte affiché pour le dashboard |
-| `API_DISPLAY_HOST` | Hôte affiché pour l'API |
+| `FRONTEND_URL` | Public URL of the frontend (for CORS headers) |
+| `DISPLAY_HOST` | Host shown in the UI |
+| `DASHBOARD_DISPLAY_HOST` | Host shown for the dashboard |
+| `API_DISPLAY_HOST` | Host shown for the API |
 
 ## Logs
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `LOG_LEVEL` | `info` | Niveau de log : `debug`, `info`, `warning`, `error` |
+| `LOG_LEVEL` | `info` | Log level: `debug`, `info`, `warning`, `error` |

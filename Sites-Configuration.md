@@ -1,42 +1,42 @@
-# Configuration des sites (sites.yml)
+# Sites Configuration (sites.yml)
 
-Le fichier `config/sites.yml` définit les sites que le crawler va indexer.
+The `config/sites.yml` file defines the sites the crawler will index.
 
-## Structure de base
+## Basic structure
 
 ```yaml
 sites:
-  - name: "Nom du site"
+  - name: "Site name"
     crawl: "https://example.com"
     type: html          # html | json | mediawiki
-    max_pages: 500      # 0 = illimité
+    max_pages: 500      # 0 = unlimited
     depth: 3
 ```
 
-## Types de sources
+## Source types
 
-### `html` — Site web classique
+### `html` — Standard website
 
-Suit les liens à partir de l'URL de départ jusqu'à la profondeur indiquée.
+Follows links from the starting URL up to the specified depth.
 
 ```yaml
-- name: "Mon site"
+- name: "My site"
   crawl: "https://example.com"
   type: html
   max_pages: 1000
   depth: 4
-  delay: 1.0                    # Délai entre requêtes (secondes)
-  selector: ".article-content"  # Sélecteur CSS du contenu principal (optionnel)
+  delay: 1.0                    # Delay between requests (seconds)
+  selector: ".article-content"  # CSS selector for main content (optional)
   exclude:
     - "/login"
     - "/admin"
-  no_index:                     # Visité pour les liens mais pas indexé
+  no_index:                     # Visited for link discovery but not indexed
     - "/categories"
 ```
 
 ### `mediawiki` — Wikipedia, Vikidia...
 
-Utilise l'API MediaWiki pour récupérer toutes les pages efficacement.
+Uses the MediaWiki API to efficiently fetch all pages.
 
 ```yaml
 - name: "Vikidia FR"
@@ -45,48 +45,48 @@ Utilise l'API MediaWiki pour récupérer toutes les pages efficacement.
   max_pages: 50000
 ```
 
-### `json` — API JSON
+### `json` — JSON API
 
 ```yaml
-- name: "Mon API"
+- name: "My API"
   crawl: "https://api.example.com/articles"
   type: json
-  lang: "fr"
+  lang: "en"
   json:
-    root: "items"           # Clé racine contenant la liste
+    root: "items"                                        # Root key containing the list
     title: "title"
-    url: "https://example.com/article/{{id}}"  # Template avec variables
-    content: "body,summary"  # Champs de contenu (séparés par virgule)
+    url: "https://example.com/article/{{id}}"           # Template with variables
+    content: "body,summary"                              # Content fields (comma-separated)
     image: "thumbnail_url"
 ```
 
-## Propriétés complètes
+## Full property reference
 
-| Propriété | Type | Description |
+| Property | Type | Description |
 |---|---|---|
-| `name` | string | Nom du site (utilisé pour filtrer dans Typesense) |
-| `crawl` | string | URL de départ |
-| `type` | string | `html`, `json` ou `mediawiki` |
-| `max_pages` | int | Pages max à crawler (0 = illimité) |
-| `depth` | int | Profondeur max de suivi des liens (html uniquement) |
-| `delay` | float | Délai entre requêtes en secondes |
-| `selector` | string | Sélecteur CSS du contenu (html uniquement) |
-| `lang` | string | Langue du contenu : `fr`, `en`... |
-| `exclude` | list | Patterns d'URL à ignorer complètement |
-| `no_index` | list | Patterns visités mais non indexés |
-| `json` | object | Mapping JSON (json uniquement) |
+| `name` | string | Site name (used for filtering in Typesense) |
+| `crawl` | string | Starting URL |
+| `type` | string | `html`, `json` or `mediawiki` |
+| `max_pages` | int | Max pages to crawl (0 = unlimited) |
+| `depth` | int | Max link-following depth (html only) |
+| `delay` | float | Delay between requests in seconds |
+| `selector` | string | CSS selector for content (html only) |
+| `lang` | string | Content language: `fr`, `en`... |
+| `exclude` | list | URL patterns to skip entirely |
+| `no_index` | list | URL patterns visited but not indexed |
+| `json` | object | JSON field mapping (json type only) |
 
-## Exemple complet
+## Full example
 
 ```yaml
 sites:
-  # Encyclopédie francophone pour enfants
+  # French children's encyclopedia
   - name: "Vikidia"
     crawl: "https://fr.vikidia.org"
     type: mediawiki
     max_pages: 0
 
-  # Site éducatif
+  # Educational news site
   - name: "1jour1actu"
     crawl: "https://www.1jour1actu.com"
     type: html
@@ -99,8 +99,8 @@ sites:
       - "/feed"
       - ".pdf"
 
-  # API de ressources pédagogiques
-  - name: "Ressources EN"
+  # Educational resources API
+  - name: "Resources EN"
     crawl: "https://api.educationresources.example.com/list"
     type: json
     lang: "en"
@@ -112,8 +112,8 @@ sites:
       image: "cover_image"
 ```
 
-## Fichiers disponibles
+## Available files
 
-- `config/sites.yml` — configuration active (non versionné)
-- `config/sites.yml.example` — exemple à copier
-- `config/sites-complet.yml` — liste étendue de sites éducatifs
+- `config/sites.yml` — active configuration (not versioned)
+- `config/sites.yml.example` — example to copy from
+- `config/sites-complet.yml` — extended list of educational sites

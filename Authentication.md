@@ -1,25 +1,25 @@
-# Authentification
+# Authentication
 
-KidSearch supporte plusieurs méthodes d'authentification pour le dashboard. L'installation par défaut (`make setup`) configure un mot de passe simple.
+KidSearch supports several authentication methods for the dashboard. The default setup (`make setup`) configures a simple password.
 
-## Méthodes disponibles
+## Available methods
 
-| Méthode | Cas d'usage | Complexité |
+| Method | Use case | Complexity |
 |---|---|---|
-| Mot de passe simple | Dev / usage personnel | ⭐ Minimal |
+| Simple password | Dev / personal use | ⭐ Minimal |
 | OIDC | SSO via Keycloak, Authentik, Google... | ⭐⭐ |
-| OAuth Google / GitHub | Login avec compte existant | ⭐⭐ |
-| Proxy authcrunch | Production avec Caddy | ⭐⭐⭐ |
+| Google / GitHub OAuth | Login with existing account | ⭐⭐ |
+| Authcrunch proxy | Production with Caddy | ⭐⭐⭐ |
 
 ---
 
-## Mot de passe simple
+## Simple password
 
-Le plus rapide. Configuré lors du `make setup` ou manuellement dans `.env` :
+Fastest option. Set during `make setup` or manually in `.env`:
 
 ```env
 AUTH_PROVIDERS=simple
-DASHBOARD_PASSWORD=mon_mot_de_passe
+DASHBOARD_PASSWORD=your_password
 ```
 
 ---
@@ -35,14 +35,14 @@ OIDC_REDIRECT_URI=https://dashboard.example.com/
 OIDC_SCOPES=openid profile email
 ```
 
-Le fournisseur OIDC doit autoriser la redirect URI configurée.
+The OIDC provider must allow the configured redirect URI.
 
 ---
 
-## OAuth Google
+## Google OAuth
 
-1. Créez des identifiants OAuth dans la [Google Cloud Console](https://console.cloud.google.com/)
-2. Type : **Application Web**, redirect URI : `https://votre-dashboard/`
+1. Create OAuth credentials in the [Google Cloud Console](https://console.cloud.google.com/)
+2. Type: **Web Application**, redirect URI: `https://your-dashboard/`
 
 ```env
 AUTH_PROVIDERS=google
@@ -53,10 +53,10 @@ GOOGLE_OAUTH_REDIRECT_URI=https://dashboard.example.com/
 
 ---
 
-## OAuth GitHub
+## GitHub OAuth
 
-1. Créez une OAuth App sur [github.com/settings/developers](https://github.com/settings/developers)
-2. Homepage URL et callback URL pointent vers votre dashboard
+1. Create an OAuth App at [github.com/settings/developers](https://github.com/settings/developers)
+2. Homepage URL and callback URL point to your dashboard
 
 ```env
 AUTH_PROVIDERS=github
@@ -67,9 +67,9 @@ GITHUB_OAUTH_REDIRECT_URI=https://dashboard.example.com/
 
 ---
 
-## Proxy authcrunch (Caddy — Production)
+## Authcrunch proxy (Caddy — Production)
 
-Méthode recommandée en production. Caddy avec le plugin authcrunch gère l'authentification OIDC et injecte les informations utilisateur dans les headers HTTP.
+Recommended for production. Caddy with the authcrunch plugin handles OIDC authentication and injects user information into HTTP headers.
 
 ```env
 AUTH_PROVIDERS=proxy
@@ -79,7 +79,7 @@ AUTH_PROXY_EMAIL_HEADER=X-Token-User-Email
 AUTH_PROXY_NAME_HEADER=X-Token-User-Name
 ```
 
-Exemple Caddyfile minimal :
+Minimal Caddyfile example:
 
 ```caddy
 {
@@ -103,22 +103,22 @@ https://dashboard.example.com {
 
 ---
 
-## Restriction par email
+## Email whitelist
 
-Toutes méthodes confondues, vous pouvez restreindre l'accès à une liste d'emails :
+Regardless of the method, you can restrict access to a list of emails:
 
 ```env
 ALLOWED_EMAILS=alice@example.com,bob@example.com
 ```
 
-Si vide : tous les utilisateurs authentifiés ont accès.
+If empty: all authenticated users have access.
 
 ---
 
-## Désactiver l'authentification (dev uniquement)
+## Disable authentication (dev only)
 
 ```env
 AUTH_DISABLED=true
 ```
 
-> ⚠️ Ne jamais utiliser en production.
+> ⚠️ Never use in production.

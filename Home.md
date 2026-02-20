@@ -1,23 +1,23 @@
 # KidSearch Backend — Wiki
 
-Bienvenue sur la documentation complète de KidSearch Backend.
+Welcome to the full documentation for KidSearch Backend.
 
 ## Pages
 
-| Page | Contenu |
+| Page | Content |
 |---|---|
-| [Authentication](Authentication) | OIDC, proxy authcrunch, OAuth Google/GitHub, mot de passe |
-| [Production Deployment](Production-Deployment) | HTTPS, Caddy, domaine personnalisé, Synology |
-| [Environment Variables](Environment-Variables) | Référence complète de toutes les variables |
-| [Sites Configuration](Sites-Configuration) | Configurer les sites à crawler (sites.yml) |
+| [Authentication](Authentication) | OIDC, authcrunch proxy, Google/GitHub OAuth, password |
+| [Production Deployment](Production-Deployment) | HTTPS, Caddy, custom domain, Synology |
+| [Environment Variables](Environment-Variables) | Full configuration reference |
+| [Sites Configuration](Sites-Configuration) | Crawler configuration (sites.yml) |
 
-## Installation rapide
+## Quick install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/laurentftech/MeilisearchCrawler/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/laurentftech/KidSearch-Backend/main/scripts/install.sh | bash
 ```
 
-→ Pose 2 questions, génère les secrets, démarre tout.
+Asks 2 questions, generates secrets, starts everything.
 
 ## Architecture
 
@@ -25,16 +25,16 @@ curl -fsSL https://raw.githubusercontent.com/laurentftech/MeilisearchCrawler/mai
 Caddy (HTTPS) ──► Dashboard  :8501  (Streamlit)
               ──► API         :8080  (FastAPI)
                       │
-                      ├── Typesense  :8108  (index local)
+                      ├── Typesense  :8108  (local index)
                       ├── Embeddings :8090  (HuggingFace TEI)
-                      └── Google CSE        (recherche externe, optionnel)
+                      └── Google CSE        (external search, optional)
 ```
 
-## Commandes de base
+## Basic commands
 
 ```bash
-make setup        # Configuration initiale ou reconfiguration
-make docker-up    # Démarrer les services
-make docker-down  # Arrêter les services
-make docker-logs  # Suivre les logs
+make setup        # Initial setup or reconfigure
+make docker-up    # Start services
+make docker-down  # Stop services
+make docker-logs  # Follow logs
 ```

@@ -1,22 +1,22 @@
-# Déploiement en production
+# Production Deployment
 
-Cette page couvre la mise en production avec HTTPS, un domaine personnalisé et Caddy comme reverse proxy.
+This page covers production setup with HTTPS, a custom domain and Caddy as a reverse proxy.
 
-## Prérequis
+## Prerequisites
 
-- Un serveur Linux avec Docker installé
-- Un nom de domaine pointant vers votre serveur
-- Ports 80 et 443 ouverts
+- A Linux server with Docker installed
+- A domain name pointing to your server
+- Ports 80 and 443 open
 
-## 1. Installer KidSearch
+## 1. Install KidSearch
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/laurentftech/MeilisearchCrawler/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/laurentftech/KidSearch-Backend/main/scripts/install.sh | bash
 ```
 
-Lors du setup, configurez les URLs de production quand demandé.
+During setup, configure the production URLs when prompted.
 
-## 2. Configurer les URLs dans .env
+## 2. Configure URLs in .env
 
 ```env
 FRONTEND_URL=https://search.example.com
@@ -25,36 +25,24 @@ DASHBOARD_DISPLAY_HOST=dashboard.example.com
 DISPLAY_HOST=api.example.com
 ```
 
-## 3. Installer Caddy avec le plugin authcrunch
+## 3. Install Caddy with the authcrunch plugin
 
-Si vous utilisez l'authentification proxy (recommandé) :
-
-```bash
-# Télécharger Caddy avec xcaddy
-curl -fsSL https://getcaddy.com | bash -s personal
-
-# Ou via Docker
-docker pull caddy:latest
-```
-
-Pour authcrunch, utilisez l'image custom ou compilez avec `xcaddy` :
+If you use proxy authentication (recommended):
 
 ```bash
+# Build Caddy with xcaddy
 xcaddy build --with github.com/greenpau/caddy-security
 ```
 
-## 4. Caddyfile complet
+Or use a pre-built Docker image that includes the plugin.
+
+## 4. Full Caddyfile
 
 ```caddy
 {
     email admin@example.com
 
     security {
-        local identity store localdb {
-            realm local
-            path /data/auth/users.json
-        }
-
         authentication portal myportal {
             enable identity store localdb
             cookie domain example.com
@@ -68,7 +56,7 @@ xcaddy build --with github.com/greenpau/caddy-security
     }
 }
 
-# Dashboard de supervision
+# Monitoring dashboard
 https://dashboard.example.com {
     authorize with dashboard_policy
     reverse_proxy kidsearch-all:8501 {
@@ -77,7 +65,7 @@ https://dashboard.example.com {
     }
 }
 
-# API
+# Search API
 https://api.example.com {
     reverse_proxy kidsearch-all:8080
     header {
@@ -87,9 +75,9 @@ https://api.example.com {
 }
 ```
 
-## 5. DNS Cloudflare (optionnel)
+## 5. Cloudflare DNS (optional)
 
-Si vous utilisez Cloudflare pour le DNS, ajoutez dans le Caddyfile :
+If you use Cloudflare for DNS, add to the Caddyfile global block:
 
 ```caddy
 {
@@ -97,32 +85,25 @@ Si vous utilisez Cloudflare pour le DNS, ajoutez dans le Caddyfile :
 }
 ```
 
-Et dans l'environnement Docker ou système :
+## 6. Start
 
 ```bash
-export CLOUDFLARE_API_TOKEN=your_token
-```
-
-## 6. Démarrer
-
-```bash
-# Lancer Caddy
+# Start Caddy
 caddy start --config /path/to/Caddyfile
 
-# Lancer KidSearch
+# Start KidSearch
 docker compose up -d
 ```
 
-## Sur Synology NAS
+## On Synology NAS
 
-1. Installez Docker via le Package Center
-2. Utilisez le reverse proxy intégré Synology pour le HTTPS (Control Panel → Application Portal → Reverse Proxy)
-3. Pointez les entrées vers `localhost:8501` (dashboard) et `localhost:8082` (API)
-4. Pour l'authentification, le proxy Synology peut injecter des headers si configuré avec authcrunch
+1. Install Docker via Package Center
+2. Use Synology's built-in reverse proxy for HTTPS (Control Panel → Application Portal → Reverse Proxy)
+3. Point entries to `localhost:8501` (dashboard) and `localhost:8082` (API)
 
-## Mémoire recommandée
+## Memory requirements
 
-| Service | Réservé | Limite |
+| Service | Reserved | Limit |
 |---|---|---|
 | Typesense | 1.5 GB | 2.5 GB |
 | Embeddings (HF) | 500 MB | 1 GB |
